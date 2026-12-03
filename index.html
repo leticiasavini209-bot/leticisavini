@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffafd">
+  <meta name="description" content="Portfólio de Leticia Savini de Souza, estudante e profissional em formação na área de Engenharia de Alimentos, com projetos em Power BI e conhecimentos em tecnologia.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leticia Savini de Souza | Engenharia de Alimentos">
+  <meta property="og:description" content="Conheça minha formação, habilidades e projetos em tecnologia e análise de dados.">
+  <meta property="og:image" content="https://SEU-PROJETO.vercel.app/img/perfil.jpg">
+  <title>Leticia Savini de Souza | Estudante - Engenharia de Alimentos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fffafd;
+      --surface: #ffffff;
+      --text: #211923;
+      --muted: #625865;
+      --line: #eadfe7;
+      --primary: #b51f66;
+      --primary-hover: #941750;
+      --accent: #7042c4;
+      --tag-bg: #f8e8f1;
+      --tag-text: #81204f;
+      --tag-violet-bg: #f0eafd;
+      --tag-violet-text: #55339a;
+      --header-bg: rgba(255, 250, 253, .94);
+      --cover-a: #a61d61;
+      --cover-b: #7042c4;
+      --focus: #5b35a5;
+      --max-width: 1120px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #17131a;
+      --surface: #211b25;
+      --text: #f7eff7;
+      --muted: #c5b8c7;
+      --line: #3b303e;
+      --primary: #f472b6;
+      --primary-hover: #f9a8d4;
+      --accent: #b69aff;
+      --tag-bg: #42243a;
+      --tag-text: #ffd1e8;
+      --tag-violet-bg: #322747;
+      --tag-violet-text: #ded0ff;
+      --header-bg: rgba(23, 19, 26, .94);
+      --cover-a: #7d174b;
+      --cover-b: #50318f;
+      --focus: #d5bfff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Lato", sans-serif;
+      line-height: 1.7;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 5px;
+    }
+    .container { width: min(100% - 40px, var(--max-width)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap {
+      min-height: 74px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      font-family: "Playfair Display", serif; font-weight: 700;
+      font-size: 1.15rem; text-decoration: none; letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--primary); }
+    .nav-actions, .nav-links { display: flex; align-items: center; }
+    .nav-actions { gap: 20px; }
+    .nav-links { gap: clamp(12px, 2vw, 26px); }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .91rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--primary); }
+    .icon-button {
+      width: 42px; height: 42px; display: inline-grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .menu-toggle { display: none; }
+    .hero { padding: clamp(90px, 14vw, 158px) 0 112px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--primary); text-transform: uppercase; letter-spacing: .16em;
+      font-size: .76rem; font-weight: 900;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1, h2, h3 { margin-top: 0; }
+    h1, h2, .project-title {
+      font-family: "Playfair Display", serif; letter-spacing: -.045em;
+    }
+    h1 {
+      max-width: 900px; margin: 22px 0 18px;
+      font-size: clamp(3rem, 9vw, 6.7rem); line-height: .99;
+      overflow-wrap: anywhere;
+    }
+    h1 span { color: var(--primary); }
+    .hero-role { font-size: clamp(1.1rem, 2.2vw, 1.45rem); font-weight: 700; margin: 0 0 8px; }
+    .hero-location { color: var(--muted); margin: 0; }
+    .hero-copy { max-width: 620px; margin: 28px 0 32px; font-size: 1.08rem; color: var(--muted); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 48px; padding: 11px 20px; border: 1px solid var(--primary);
+      border-radius: 4px; text-decoration: none; font-weight: 900;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--primary); color: #fff; }
+    .button-primary:hover { background: var(--primary-hover); }
+    .button-outline { color: var(--primary); background: transparent; }
+    .button-outline:hover { background: var(--tag-bg); }
+    .section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-heading { margin-bottom: 36px; }
+    .section-kicker {
+      color: var(--primary); font-size: .75rem; font-weight: 900;
+      letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 0; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(230px, .7fr); gap: 56px; align-items: start; }
+    .about-text { max-width: 720px; color: var(--muted); font-size: 1.08rem; margin: 0; }
+    .about-note { border-left: 2px solid var(--primary); padding: 8px 0 8px 22px; color: var(--muted); }
+    .about-note strong { display: block; color: var(--text); font-family: "Playfair Display", serif; font-size: 1.35rem; line-height: 1.3; margin-bottom: 8px; }
+    .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .skill-panel { border: 1px solid var(--line); padding: 26px; background: var(--surface); }
+    .skill-panel h3 { font-family: "Playfair Display", serif; font-size: 1.45rem; margin-bottom: 18px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag {
+      display: inline-flex; align-items: center; border-radius: 3px;
+      padding: 6px 10px; font-size: .84rem; font-weight: 700;
+      background: var(--tag-bg); color: var(--tag-text);
+    }
+    .tag.violet { background: var(--tag-violet-bg); color: var(--tag-violet-text); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .project-card {
+      min-width: 0; overflow: hidden; border: 1px solid var(--line);
+      background: var(--surface); display: flex; flex-direction: column;
+    }
+    .project-cover {
+      min-height: 220px; display: grid; place-items: center; position: relative;
+      overflow: hidden; color: white; isolation: isolate;
+      background: linear-gradient(135deg, var(--cover-a), var(--cover-b));
+    }
+    .project-cover::before, .project-cover::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%; z-index: -1;
+    }
+    .project-cover::before { width: 260px; height: 260px; right: -70px; top: -115px; }
+    .project-cover::after { width: 180px; height: 180px; left: -55px; bottom: -100px; }
+    .cover-content { text-align: center; padding: 28px; }
+    .cover-content i { display: block; font-size: 2.4rem; margin-bottom: 12px; }
+    .cover-content span { display: block; font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; }
+    .project-body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+    .project-title { font-size: 1.65rem; margin-bottom: 10px; line-height: 1.2; }
+    .project-description { color: var(--muted); margin: 0 0 20px; }
+    .project-body .tag-list { margin-bottom: 22px; }
+    .project-body .button { align-self: flex-start; margin-top: auto; }
+    .education-list { border-top: 1px solid var(--line); }
+    .education-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 20px;
+      padding: 22px 0; border-bottom: 1px solid var(--line); align-items: center;
+    }
+    .education-item h3 { font-size: 1.08rem; margin: 0 0 4px; }
+    .education-item p { margin: 0; color: var(--muted); }
+    .education-year { color: var(--primary); font-weight: 900; white-space: nowrap; }
+    .contact-panel {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 30px; padding: 30px; border: 1px solid var(--line); background: var(--surface);
+    }
+    .contact-panel p { color: var(--muted); margin: 10px 0 0; max-width: 560px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 46px;
+      padding: 10px 14px; border: 1px solid var(--line); text-decoration: none;
+      font-weight: 700; border-radius: 3px; transition: border-color .2s ease, color .2s ease;
+    }
+    .contact-link i { color: var(--primary); }
+    .contact-link:hover { color: var(--primary); border-color: var(--primary); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .back-top { color: var(--primary); text-decoration: none; font-weight: 900; }
+    .back-top:hover { text-decoration: underline; }
+
+    @media (min-width: 1200px) { .hero { padding-top: 170px; } }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 32px, var(--max-width)); }
+      .nav-wrap { min-height: 68px; }
+      .nav-actions { gap: 10px; }
+      .menu-toggle { display: inline-grid; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        padding: 14px 20px 20px; background: var(--bg);
+        border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+      .hero { padding: 88px 0 82px; }
+      .section { padding: 68px 0; }
+      .about-grid, .skill-groups { grid-template-columns: 1fr; gap: 24px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 24px; }
+    }
+    @media (max-width: 430px) {
+      .brand { font-size: 1rem; }
+      .hero-copy { font-size: 1rem; }
+      .button-row { flex-direction: column; align-items: stretch; }
+      .education-item { grid-template-columns: 1fr; gap: 4px; }
+      .education-year { font-size: .9rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .project-cover { min-height: 190px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important; animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Leticia Savini de Souza - início">LS<span>.</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="inicio" aria-labelledby="hero-title">
+      <span class="eyebrow">Portfólio pessoal</span>
+      <h1 id="hero-title">LETICIA SAVINI <span>DE SOUZA</span></h1>
+      <p class="hero-role">Estudante · Interesse em Engenharia de Alimentos</p>
+      <p class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Campinas, SP</p>
+      <p class="hero-copy">Curiosidade, tecnologia e vontade de aprender: construindo conhecimento para transformar desafios em soluções.</p>
+      <div class="button-row">
+        <a class="button button-primary" href="#projetos">Ver projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button-outline" href="#contato">Fale comigo</a>
+      </div>
+    </section>
+
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">01 / trajetória</p>
+          <h2 id="sobre-title">Sobre mim</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-text">Sou estudante de 17 anos e estou concluindo o Ensino Médio na Escola de Educação Básica e Profissional Fundação Bradesco. Tenho facilidade com tecnologia, conhecimento avançado em informática, boa comunicação e facilidade para trabalhar em equipe. Busco minha primeira oportunidade como Jovem Aprendiz, na qual possa aprender, desenvolver minhas habilidades e adquirir experiência no mercado de trabalho.</p>
+          <aside class="about-note">
+            <strong>Aprender, colaborar e evoluir.</strong>
+            <span>Tenho interesse em novos desafios e disposição para contribuir com responsabilidade, organização e dedicação.</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="habilidades" aria-labelledby="habilidades-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">02 / conhecimentos</p>
+          <h2 id="habilidades-title">Habilidades</h2>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-panel">
+            <h3>Técnicas e ferramentas</h3>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">PowerPoint</span>
+              <span class="tag">Canva</span>
+            </div>
+          </div>
+          <div class="skill-panel">
+            <h3>Competências pessoais</h3>
+            <div class="tag-list">
+              <span class="tag violet">Organização e responsabilidade</span>
+              <span class="tag violet">Proatividade</span>
+              <span class="tag violet">Disposição para aprender</span>
+              <span class="tag violet">Facilidade de adaptação</span>
+              <span class="tag violet">Tecnologia e ferramentas digitais</span>
+              <span class="tag violet">Informática avançada</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">03 / prática</p>
+          <h2 id="projetos-title">Projetos</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-cover" role="img" aria-label="Capa ilustrativa do projeto Condomínio, com ícone de edifício em fundo rosa e violeta">
+              <div class="cover-content">
+                <i class="fa-solid fa-building" aria-hidden="true"></i>
+                <span>Condomínio</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Condomínio</h3>
+              <p class="project-description">Projeto desenvolvido com Power BI para apresentar informações de forma visual e apoiar a análise de dados.</p>
+              <div class="tag-list"><span class="tag">Power BI</span></div>
+              <a class="button button-outline" href="https://bit.ly/4A076Zl" target="_blank" rel="noopener noreferrer">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-cover" role="img" aria-label="Capa ilustrativa do projeto O preço de morar longe, com ícone de transporte em fundo rosa e violeta">
+              <div class="cover-content">
+                <i class="fa-solid fa-route" aria-hidden="true"></i>
+                <span>O preço de morar longe</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">O preço de morar longe</h3>
+              <p class="project-description">Projeto de análise de dados sobre os custos e os impactos dos deslocamentos entre moradia e outros espaços da cidade.</p>
+              <div class="tag-list"><span class="tag">Power BI</span></div>
+              <a class="button button-outline" href="https://drive.google.com/file/d/1yCCNSZlPSklre3DrxqA2VZizA_7eaoKJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formacao" aria-labelledby="formacao-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">04 / aprendizagem</p>
+          <h2 id="formacao-title">Formação complementar</h2>
+        </div>
+        <div class="education-list">
+          <article class="education-item">
+            <div><h3>Power BI</h3><p>Fundação Bradesco</p></div>
+            <span class="education-year">2026 · Cursando</span>
+          </article>
+          <article class="education-item">
+            <div><h3>PowerPoint</h3><p>Fundação Bradesco</p></div>
+            <span class="education-year">2025</span>
+          </article>
+          <article class="education-item">
+            <div><h3>Python</h3><p>Fundação Bradesco</p></div>
+            <span class="education-year">2026</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">05 / vamos conversar</p>
+          <h2 id="contato-title">Contato</h2>
+        </div>
+        <div class="contact-panel">
+          <div>
+            <h3>Vamos conversar?</h3>
+            <p>Estou aberta a oportunidades de aprendizagem e novos desafios. Entre em contato para conversarmos.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:leticiasavini209@gmail.com" aria-label="Enviar e-mail para Leticia">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i> E-mail
+            </a>
+            <a class="contact-link" href="https://wa.me/5519998548050" target="_blank" rel="noopener noreferrer" aria-label="Conversar com Leticia pelo WhatsApp">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 LETICIA SAVINI DE SOUZA</span>
+      <a class="back-top" href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById("theme-toggle");
+      const themeIcon = themeButton.querySelector("i");
+      const menuButton = document.getElementById("menu-toggle");
+      const menu = document.getElementById("nav-links");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const dark = theme === "dark";
+        themeIcon.className = dark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        themeButton.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#17131a" : "#fffafd");
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (error) {}
+      applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light");
+
+      themeButton.addEventListener("click", () => {
+        const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try { localStorage.setItem("portfolio-theme", nextTheme); } catch (error) {}
+      });
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menu.classList.toggle("is-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+        menuButton.querySelector("i").className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+      });
+
+      menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          menu.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Abrir menu");
+          menuButton.querySelector("i").className = "fa-solid fa-bars";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
